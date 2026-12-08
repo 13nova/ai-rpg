@@ -48,6 +48,16 @@ text
 - Tier 1 — если ответ короткий и простой (согласие, «да», «нет», барк).
 - Tier 2 — если ответ длинный, содержит контекст, квесты, торговлю, отношения.
 
+### Актуальная реализация Dialogue Pipeline (MVP)
+1. Игрок открывает диалог (пауза игры).
+2. Игрок вводит текст в `TMP_InputField` и жмет «Отправить».
+3. `DialogueUI.cs` включает Animator (`isTalking = true`).
+4. `LLMManager.cs` формирует JSON-запрос (System Prompt + User Prompt) и отправляет POST на `localhost:1234/v1/chat/completions` (LM Studio).
+5. LM Studio генерирует ответ.
+6. `LLMManager.cs` получает ответ и передает сырой текст в `DialogueUI.cs`.
+7. `DialogueUI.cs` очищает текст регулярным выражением (удаление иероглифов), извлекает JSON, парсит поля `text` и `emotion`.
+8. Текст выводится на экран, Animator выключает `isTalking`.
+
 ## 2. Memory Pipeline
 
 **Слои памяти:**
