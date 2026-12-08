@@ -1,0 +1,52 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.idea/
+.vscode/
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+sysinfo.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LLM / модели / большие файлы (кладём в LFS или внешне)
+Models/
+*.gguf
+*.bin
+*.onnx
+*.safetensors
+*.pt
+
+# TTS / аудио-кэш
+TTS_Cache/
+*.wav
+!Docs/**/*.wav
+
+# Логи тестов
+Logs/
+TestLogs/
